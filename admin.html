@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - Subramaniam Clinic</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .card {
+      flex: 1;
+      min-width: 150px;
+      background: #eef5ff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    input, select {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .download-btn {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      font-size: 15px;
+    }
+    th {
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container admin-container">
+
+    <h1>Subramaniam Clinic - Admin Dashboard</h1>
+
+    <!-- ======================= -->
+    <!-- TOP STAT CARDS -->
+    <!-- ======================= -->
+    <div class="stats">
+      <div class="card">
+        <h3>Today</h3>
+        <p id="todayCount">0</p>
+      </div>
+      <div class="card">
+        <h3>This Month</h3>
+        <p id="monthCount">0</p>
+      </div>
+      <div class="card">
+        <h3>This Year</h3>
+        <p id="yearCount">0</p>
+      </div>
+      <div class="card">
+        <h3>Total</h3>
+        <p id="totalCount">0</p>
+      </div>
+    </div>
+
+    <!-- ======================= -->
+    <!-- FILTERS & SEARCH -->
+    <!-- ======================= -->
+    <div class="controls">
+      
+      <label>Date Filter:</label>
+      <input type="date" id="filterDate">
+
+      <label>Condition:</label>
+      <select id="conditionFilter">
+        <option value="All">All</option>
+        <option>Orthopedics</option>
+        <option>Dermatology</option>
+        <option>Cardiology</option>
+        <option>ENT</option>
+        <option>General Checkup</option>
+      </select>
+
+      <label>Search Name:</label>
+      <input type="text" id="searchInput" placeholder="Search">
+
+      <button id="downloadExcelBtn" class="download-btn">Download Excel</button>
+    </div>
+
+    <!-- ======================= -->
+    <!-- PATIENT TABLE -->
+    <!-- ======================= -->
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Condition</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="patientsTableBody"></tbody>
+    </table>
+
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
